@@ -1,4 +1,4 @@
-### [Odoo 20.0 offline CRM fork](overview)
+### [Odoo, offline and mobile CRM fork](overview)
   - [Architecture](overview--architecture)
   - [Getting started](overview--getting-started)
   - [Glossary](overview--glossary)
@@ -38,25 +38,27 @@
 ---
 
 ### [Apps](apps)
-  - [Web client](apps--web)
+  - [Web](apps--web)
     - [Views framework](apps--web--views-framework)
     - [Relational model](apps--web--relational-model)
-  - [Base module](apps--base)
-  - [Mail](apps--mail)
+  - [Base and core system addons](apps--base)
+  - [Mail and messaging](apps--mail)
   - [CRM](apps--crm)
     - [CRM views](apps--crm--crm-views)
-    - [Offline and mobile CRM](apps--crm--offline-and-mobile-crm)
+    - [Offline surface inventory](apps--crm--offline-surface-inventory)
+    - [Offline CRM](apps--crm--offline-crm)
+    - [Mobile CRM](apps--crm--mobile-crm)
   - [Accounting](apps--accounting)
   - [Sales suite](apps--sales-suite)
   - [Inventory and manufacturing](apps--inventory-and-manufacturing)
   - [Website suite](apps--website-suite)
-  - [Human resources](apps--hr-suite)
+  - [HR suite](apps--hr-suite)
   - [Point of sale](apps--point-of-sale)
-  - [Marketing](apps--marketing-suite)
-  - [Projects and services](apps--project-and-services)
-  - [Spreadsheets and dashboards](apps--spreadsheet-and-dashboards)
+  - [Marketing suite](apps--marketing-suite)
+  - [Project and services](apps--project-and-services)
+  - [Spreadsheet and dashboards](apps--spreadsheet-and-dashboards)
   - [Localizations and integrations](apps--localizations-and-integrations)
-  - [Other apps](apps--other-business-apps)
+  - [Other business apps](apps--other-business-apps)
 
 ---
 
@@ -80,7 +82,7 @@
 
 ---
 
-### [APIs](api)
+### [API](api)
   - [Web controllers](api--web-controllers)
   - [External RPC](api--external-rpc)
 
@@ -94,7 +96,7 @@
 
 ---
 
-### [Observability](how-to-monitor)
+### [Monitoring](how-to-monitor)
   - [Logging](how-to-monitor--logging)
   - [Profiling](how-to-monitor--profiling)
 
@@ -116,3 +118,7 @@
   - [Configuration](reference--configuration)
   - [Data models](reference--data-models)
   - [Dependencies](reference--dependencies)
+
+---
+
+[Maintainers](maintainers)

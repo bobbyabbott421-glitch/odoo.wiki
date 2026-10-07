@@ -1,70 +1,58 @@
 # Reference
-Active contributors: Odoo SA (upstream)
 
 ## Purpose
 
-These pages are lookup material for engineers working in the Odoo 20.0
-offline-CRM fork. They cover server configuration, the core data model, and
-the Python and JavaScript dependency boundaries without attempting to document
-every option, model, or package.
+This directory is the lookup shelf of the wiki. The pages here answer
+"which knob do I turn", "where does this model live", and "what does the
+codebase depend on" — without retelling how a subsystem works (that lives
+in [systems](systems) and [features](features)).
+Who maintains what lives in a separate root page, [Maintainers](maintainers).
 
-## Directory layout
+## What is here
 
-```text
-droid-wiki/reference/
-  index.md
-  configuration.md
-  data-models.md
-  dependencies.md
-```
+| Page | One-liner |
+| --- | --- |
+| [Configuration](reference--configuration) | Every knob: `odoo-bin` flags, the `odoo.conf` file, environment variables, the `scripts/dev/` overrides and `--https` mode, Odoo system parameters, and the browser-side session config. |
+| [Data models](reference--data-models) | The data layer as a map: model definition attributes, field types, constraints, the core `ir.*` / `res.*` / `crm.*` / `mail.*` / `account.*` models, inheritance patterns, and where schema changes happen. |
+| [Dependencies](reference--dependencies) | What the codebase needs to run: `requirements.txt` pins per Ubuntu/Debian release, vendored JS libraries, PostgreSQL minimum, PDF engines, asset compilation, and the external services CRM can call. |
 
-## Key abstractions
+## Where to look first
 
-| Topic | Source | Use |
-|---|---|---|
-| Configuration manager | `odoo/tools/config.py` | Maps CLI, environment, config files, and defaults into a ChainMap. |
-| Database parameters | `odoo/addons/base/models/ir_config_parameter.py` | Stores database-specific string parameters with typed accessors. |
-| Registry models | `odoo/addons/base/models/` | Defines `ir.*` and `res.*` records used by every addon. |
-| Dependency boundary | `requirements.txt` and addon `static/lib/` trees | Keeps Python pins and browser libraries explicit, with no npm build layer. |
+| Task | Go to |
+| --- | --- |
+| Add or change a server option | [Configuration](reference--configuration), then `odoo/tools/config.py` |
+| Point the server at another database or port | [Configuration](reference--configuration) (process options), or `scripts/dev/_common.sh` for the dev environment |
+| Find the model behind a table, field, or constraint | [Data models](reference--data-models) |
+| Extend a model owned by another addon | [Data models](reference--data-models), and the conventions in `AGENTS.md` |
+| Check whether a Python package or JS library is already available | [Dependencies](reference--dependencies) |
+| Find who last touched a subsystem | [Maintainers](maintainers) |
 
-## How it works
+## Neighboring reference material
 
-The reference pages follow the path from process startup to a loaded database:
-configuration selects the server and database, the registry exposes model
-schemas, and declared Python or vendored browser dependencies provide runtime
-behavior. The [module system](systems--module-system) then loads addon
-manifests and data into that registry.
+The wiki keeps other lookup-style material outside this directory:
 
-## Integration points
-
-Configuration is consumed by the [server runtime](systems--server-runtime)
-and development scripts. The model page complements the [base
-addon](apps--base), [ORM](systems--orm), and [CRM](apps--crm)
-pages. Dependency choices affect [assets](systems--assets) and the
-fork's [tooling](how-to-contribute--tooling).
-
-## Entry points for modification
-
-Use `configuration.md` before adding a server flag or environment override,
-and check `requirements.txt` before changing a Python pin. Use
-`data-models.md` and the ORM introspection examples before adding or altering
-model fields.
+- [Glossary](overview--glossary) — short definitions of the terms used everywhere.
+- [Primitives](primitives) — cross-cutting mechanisms (actions/views/menus, users/groups, companies, cron, translations).
+- [Systems](systems) — how the server actually works: [ORM](systems--orm), [module system](systems--module-system), [HTTP server](systems--http-server), [assets](systems--assets), [test framework](systems--test-framework), [CLI and maintenance](systems--cli-and-maintenance).
+- [Security](security) — how secrets and access control are handled; the configuration page defers to it for secret handling.
+- [Deployment](deployment) and [By the numbers](by-the-numbers) — running the server elsewhere and repository-wide counts (including dependency counts).
 
 ## Key source files
 
 | File | Purpose |
-|---|---|
-| `odoo/tools/config.py` | CLI, environment, config-file, and default option handling. |
-| `odoo/addons/base/models/ir_config_parameter.py` | Database parameter storage and typed access. |
-| `requirements.txt` | Repository Python dependencies and version markers. |
-| `addons/populate/requirements.txt` | The only addon-specific Python dependency file. |
-| `addons/web/__manifest__.py` | Web asset declarations and vendored libraries. |
-| `addons/crm/models/crm_lead.py` | CRM schema reference. |
+| --- | --- |
+| `odoo/tools/config.py` | All process options: CLI flags, config file, environment mapping, defaults, precedence. |
+| `odoo/addons/base/models/ir_config_parameter.py` | Per-database system parameters (`ir.config_parameter`). |
+| `odoo/release.py` | Version constants: `MIN_PY_VERSION`, `MAX_PY_VERSION`, `MIN_PG_VERSION`. |
+| `requirements.txt` | The pinned Python dependencies, per Ubuntu/Debian release. |
+| `addons/web/__manifest__.py` | Web asset bundles and where vendored JS libraries ship. |
+| `addons/crm/models/res_config_settings.py` | The CRM settings and the `crm.*` system parameters they write. |
+| `scripts/dev/_common.sh` | The dev-environment variable defaults (`ODOO_DB`, ports, credentials). |
 
 ## Related pages
 
 - [Configuration](reference--configuration)
 - [Data models](reference--data-models)
 - [Dependencies](reference--dependencies)
-- [Base](apps--base)
-- [ORM](systems--orm)
+- [Maintainers](maintainers)
+- [Getting started](overview--getting-started)
